@@ -31,3 +31,16 @@ Windows PowerShell เปิดสภาพแวดล้อมด้วย .\.
 ## ขอบเขตความเป็นส่วนตัว
 
 เฉพาะการแก้เครื่องมือจึงต้องส่งเข้า GitHub ตรวจ git diff --cached และรัน python guard.py ก่อน push ทุกครั้ง รายชื่ออนุญาตตรวจชื่อไฟล์เท่านั้น ไม่ตรวจเนื้อหา CI ทำงานหลัง push จึงไม่อาจย้อนการเปิดเผยข้อมูลได้ ห้ามวางต้นฉบับใน commit, issue, log, artifact หรือ pull request แม้ใช้สาขาอื่นในคลังนี้
+
+## ตรวจระบบและสร้างชุดเครื่องมือเอง
+
+ในสำเนาที่ clone จาก GitHub ใช้คำสั่งต่อไปนี้เพื่อทดสอบและสร้าง author-tools.zip โดยไม่มีการเชื่อมต่อกับต้นฉบับ
+
+~~~sh
+python guard.py
+python -m unittest -v
+python guard.py --package
+python -m zipfile -l author-tools.zip
+~~~
+
+หากใช้ ZIP ที่ดาวน์โหลดจาก Actions ให้แตกไฟล์จนพบ author.py แล้วทำตามขั้นตอนเตรียมครั้งแรก ไม่ต้องรัน guard.py เพราะคำสั่งนี้ใช้ดัชนีของ Git เฉพาะในโฟลเดอร์ที่ clone มาเท่านั้น
