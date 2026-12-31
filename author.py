@@ -17,6 +17,7 @@ CSV = {
     "EXP04": "forecast grid dcf signals ledger sensitivity",
     "EXP05": "reconcile thb ledger summary windows sensitivity salary",
     "EXP08": "returns ledger summary sequence windows sensitivity stress",
+    "EXP09": "indicators ledger trades equity summary sizing costs ruin sensitivity",
 }
 
 
