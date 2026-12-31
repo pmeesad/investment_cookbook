@@ -16,6 +16,7 @@ CSV = {
     "EXP02": "market reconciliation_pp thb_decimal metrics ledger sensitivity rolling cycles",
     "EXP04": "forecast grid dcf signals ledger sensitivity",
     "EXP05": "reconcile thb ledger summary windows sensitivity salary",
+    "EXP08": "returns ledger summary sequence windows sensitivity stress",
 }
 
 
