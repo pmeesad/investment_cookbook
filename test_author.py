@@ -41,17 +41,17 @@ class Tests(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            nb = root / "EXP04.ipynb"
+            nb = root / "EXP05.ipynb"
             code = """from pathlib import Path
-out = Path('EXP04_output')
+out = Path('EXP05_output')
 out.mkdir(exist_ok=True)
 for s in %r:
     (out/(s+'.csv')).write_text('value\\n1\\n')
-""" % author.CSV["EXP04"].split()
+""" % author.CSV["EXP05"].split()
             nb.write_text(json.dumps({"cells":[{"cell_type":"code","source":[code]}]}))
-            for s in author.CSV["EXP04"].split():
+            for s in author.CSV["EXP05"].split():
                 (root/(s+".csv")).write_text("value\n1\n")
             cmd = [sys.executable, author.__file__, "--replay", nb, root]
             subprocess.run(cmd, check=True)
-            (root/"grid.csv").write_text("value\n2\n")
+            (root/"windows.csv").write_text("value\n2\n")
             self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
